@@ -42,6 +42,11 @@ h1{font-size:clamp(23px,6vw,34px);line-height:1.35;text-align:center;text-wrap:b
 .get a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .get .shut{border-style:dashed;background:none;color:var(--soft)}
 .mine{order:-1}
+.more{margin-top:14px;text-align:center}
+.more summary{display:inline-block;padding:10px 16px;font-weight:400;font-size:15px;color:var(--soft);text-decoration:underline;text-underline-offset:4px;list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.more .get{margin-top:8px;text-align:left}
+.one{max-width:520px;margin-left:auto;margin-right:auto}
 .get .mine a{min-height:84px;border-color:#ffd98a;background:var(--gold);color:#2b1a02}
 .get .mine a small{color:#5a3a06}
 .get .mine a:hover{background:#ffc657}
@@ -63,6 +68,8 @@ footer a{display:inline-block;margin-left:6px;padding:8px;text-decoration:underl
  .art .logo{display:block;position:absolute;z-index:1;left:46.6%;top:5%;width:clamp(170px,17vw,250px);transform:translateX(-50%)}
  main{margin-top:-18px}
  .get{grid-template-columns:repeat(3,1fr);align-items:stretch}
+ .get.one{grid-template-columns:1fr}
+ .more .get{grid-template-columns:1fr 1fr;max-width:720px;margin-left:auto;margin-right:auto}
  .get a,.get span.shut,.get .mine a{height:100%;min-height:92px}
  .see{grid-template-columns:repeat(3,1fr)}
 }
@@ -109,10 +116,14 @@ footer a{display:inline-block;margin-left:6px;padding:8px;text-decoration:underl
  var u=navigator.userAgent,asked=/[?&]on=(\w+)/.exec(location.search),
  on=asked?asked[1]:/iPhone|iPad|iPod/.test(u)||/Macintosh/.test(u)&&navigator.maxTouchPoints>1?"iphone":/Android/.test(u)?"android":"windows",
  mine=document.querySelector('[data-on="'+on+'"]'),how=document.querySelector('[data-for="'+on+'"]');
- if(mine)mine.className="mine";
+ // one button for the machine that asks, the others behind one quiet word (the user, 12-24: 「홈페이지에서는 딱 한 번만 누르게끔」)
+ if(mine){var get=mine.parentNode,more=document.createElement("details"),word=document.createElement("summary"),rest=document.createElement("ul");mine.className="mine";word.textContent="다른 기기에서 받기";rest.className="get";
+  [].slice.call(get.children).forEach(function(l){if(l!==mine)rest.appendChild(l)});get.className="get one";more.className="more";more.appendChild(word);more.appendChild(rest);get.parentNode.insertBefore(more,get.nextSibling);
+  [].slice.call(document.querySelectorAll("[data-for]")).forEach(function(d){if(d!==how)d.hidden=true})}
  if(how){how.open=true;how.parentNode.insertBefore(how,how.parentNode.firstChild)}
- // the window inside KakaoTalk on Android drops a file of this size: hand it to the phone's own browser
- if(/KAKAOTALK/i.test(u)&&/Android/.test(u)){var a=document.querySelector('[data-on="android"] a');a.addEventListener("click",function(e){e.preventDefault();location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(a.href)})}
+ // the window inside KakaoTalk drops a file of this size on Android, and on an iPhone it would show Apple's page instead of opening TestFlight: hand the address to the phone itself
+ var a=mine&&mine.querySelector("a");
+ if(a&&on!=="windows"&&/KAKAOTALK/i.test(u)){a.addEventListener("click",function(e){e.preventDefault();location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(a.href)})}
 })();
 </script>
 </body>
