@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>킹스텝</title>
+<meta name="description" content="세 종족이 맞붙는 실시간 온라인 전략 게임. 윈도우 · 안드로이드 · 아이폰.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f2140">
+<meta property="og:type" content="website">
+<meta property="og:title" content="킹스텝">
+<meta property="og:description" content="세 종족이 맞붙는 실시간 온라인 전략 게임">
+<meta property="og:url" content="https://sejinedu.github.io/kingstep/">
+<meta property="og:image" content="https://sejinedu.github.io/kingstep/card.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="bold.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:River;font-weight:700;src:url(bold.woff2) format("woff2");font-display:swap}
+@font-face{font-family:River;font-weight:400;src:url(plain.woff2) format("woff2");font-display:swap}
+:root{--night:#0b1830;--deck:#15294b;--rim:#2f4a78;--gold:#f6b63c;--ink:#f3f6fb;--soft:#b4c3dc}
+*{box-sizing:border-box;margin:0}
+body{background:var(--night);color:var(--ink);font:400 16px/1.6 River,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}
+.art{position:relative;overflow:hidden}
+.art img{display:block;width:100%}
+.art .big{aspect-ratio:748/896;object-fit:cover;object-position:top}
+.art:after{content:"";position:absolute;inset:auto 0 0;height:24%;background:linear-gradient(transparent,var(--night))}
+.art .logo{display:none}
+main{position:relative;max-width:1080px;margin:-34px auto 0;padding:0 20px 48px}
+h1{font-size:clamp(23px,6vw,34px);line-height:1.35;text-align:center;text-wrap:balance}
+.now{margin-top:8px;text-align:center;color:var(--soft)}
+.get{display:grid;gap:12px;margin:26px 0 0;padding:0;list-style:none}
+.get a,.get span.shut{display:flex;align-items:center;gap:16px;min-height:72px;padding:12px 20px;border:1px solid var(--rim);border-radius:14px;background:var(--deck);transition:background .15s,transform .15s}
+.get svg{flex:none;width:30px;height:30px;fill:currentColor}
+.get b{display:block;font-size:18px;line-height:1.35}
+.get small{display:block;font-size:14px;line-height:1.45;color:var(--soft)}
+.get a:hover{background:#1c3560}
+.get a:active{transform:translateY(1px)}
+.get a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.get .shut{border-style:dashed;background:none;color:var(--soft)}
+.mine{order:-1}
+.get .mine a{min-height:84px;border-color:#ffd98a;background:var(--gold);color:#2b1a02}
+.get .mine a small{color:#5a3a06}
+.get .mine a:hover{background:#ffc657}
+.how{margin-top:28px;border:1px solid var(--rim);border-radius:14px;overflow:hidden}
+.how details+details{border-top:1px solid var(--rim)}
+summary{padding:14px 20px;font-weight:700;cursor:pointer}
+.how ol{padding:0 22px 18px 42px;color:#d8e1f0}
+.how li+li{margin-top:6px}
+.how p{padding:0 22px 18px;color:var(--soft)}
+h2{margin:44px 0 14px;font-size:21px}
+.see{display:grid;gap:22px}
+.see img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px}
+.see figure b{display:block;margin-top:10px;font-size:17px;color:var(--ink)}
+.see figcaption{color:var(--soft)}
+footer{padding:22px 20px 40px;border-top:1px solid #1d3154;text-align:center;font-size:14px;color:#8fa2c2}
+@media(min-width:760px){
+ .art .big{aspect-ratio:auto;height:min(58vh,560px);object-position:50% 100%}
+ .art .logo{display:block;position:absolute;z-index:1;left:46.6%;top:5%;width:clamp(170px,17vw,250px);transform:translateX(-50%)}
+ main{margin-top:-18px}
+ .get{grid-template-columns:repeat(3,1fr);align-items:stretch}
+ .get a,.get span.shut,.get .mine a{height:100%;min-height:92px}
+ .see{grid-template-columns:repeat(3,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="art">
+<picture><source media="(min-width:760px)" srcset="wide.jpg"><img class="big" src="tall.jpg" alt="킹스텝: 휴먼, 엘프, 군체족의 유닛들"></picture>
+<img class="logo" src="logo.png" alt="">
+</header>
+<main>
+<h1>세 종족이 맞붙는 실시간 온라인 전략 게임</h1>
+<p class="now">무료 · 친구끼리 해 보는 시험판 · 2.59</p>
+<ul class="get">
+<li data-on="windows"><a href="https://github.com/sejinedu/kingstep/releases/latest/download/KingStep-Setup.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.2 10.6 4v7.4H3zM11.8 3.8 21 2.5v8.9h-9.2zM3 12.6h7.6V20L3 18.8zM11.8 12.6H21v8.9l-9.2-1.3z"/></svg><span><b>윈도우용 받기</b><small>윈도우 10 이상 · 251&nbsp;MB</small></span></a></li>
+<li data-on="android"><a href="https://github.com/sejinedu/kingstep/releases/latest/download/KingStep.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v12h10V5zm5 13.4a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z"/></svg><span><b>안드로이드용 받기</b><small>안드로이드 7.1 이상 · 152&nbsp;MB</small></span></a></li>
+<li data-on="iphone"><span class="shut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 1.5h8A2.5 2.5 0 0 1 18.500 4v16a2.500 2.500 0 0 1-2.500 2.500H8A2.500 2.500 0 0 1 5.500 20V4A2.500 2.500 0 0 1 8 1.500zM8 3.500a.5.5 0 0 0-.5.5v16a.5.5 0 0 0 .5.5h8a.5.5 0 0 0 .5-.5V4a.5.5 0 0 0-.5-.5h-1.200a1 1 0 0 1-1 .8h-3.600a1 1 0 0 1-1-.8z"/></svg><span><b>아이폰용은 준비 중</b><small>애플 확인이 끝나면 여기에 열려요</small></span></span></li>
+</ul>
+<div class="how">
+<details data-for="windows"><summary>윈도우에 처음 깔 때</summary><ol>
+<li>받은 파일을 여세요.</li>
+<li>파란 “Windows의 PC 보호” 창이 뜨면 “추가 정보”를 누르고 “실행”을 누르세요. 아직 등록하지 않은 새 게임이라 뜨는 창이에요.</li>
+<li>다 깔리면 바탕화면의 킹스텝을 켜세요. 새 판은 게임을 켤 때 알아서 받아요.</li>
+</ol></details>
+<details data-for="android"><summary>안드로이드에 처음 깔 때</summary><ol>
+<li>받은 파일을 여세요. 카톡 안에서 안 받아지면 다른 브라우저로 이 페이지를 여세요.</li>
+<li>“출처를 알 수 없는 앱”을 물으면 “설정”에서 허용을 켜고 돌아와 “설치”를 누르세요.</li>
+<li>새 판이 나오면 여기서 다시 받아 그대로 덮어 깔면 돼요. 닉네임과 기록은 남아요.</li>
+</ol></details>
+<details data-for="iphone"><summary>아이폰에 처음 깔 때</summary><p>애플의 확인을 기다리고 있어요. 끝나면 이 페이지에서 바로 받을 수 있어요.</p></details>
+</div>
+<h2>세 종족</h2>
+<div class="see">
+<figure><img src="human.jpg" alt="휴먼의 비행 전함이 광선을 쏘는 장면" loading="lazy"><figcaption><b>휴먼</b>전차와 보행 로봇, 하늘의 전함</figcaption></figure>
+<figure><img src="elf.jpg" alt="엘프의 용이 불을 뿜는 장면" loading="lazy"><figcaption><b>엘프</b>숲의 궁수와 마법사, 용과 불사조</figcaption></figure>
+<figure><img src="hive.jpg" alt="군체족의 벌레 떼가 싸우는 장면" loading="lazy"><figcaption><b>군체족</b>끝없이 몰려오는 거대한 벌레 떼</figcaption></figure>
+</div>
+</main>
+<footer>SEDOBI GAMES</footer>
+<script>
+(function(){
+ var u=navigator.userAgent,asked=/[?&]on=(\w+)/.exec(location.search),
+ on=asked?asked[1]:/iPhone|iPad|iPod/.test(u)||/Macintosh/.test(u)&&navigator.maxTouchPoints>1?"iphone":/Android/.test(u)?"android":"windows",
+ mine=document.querySelector('[data-on="'+on+'"]'),how=document.querySelector('[data-for="'+on+'"]');
+ if(mine)mine.className="mine";
+ if(how){how.open=true;how.parentNode.insertBefore(how,how.parentNode.firstChild)}
+ // the window inside KakaoTalk on Android drops a file of this size: hand it to the phone's own browser
+ if(/KAKAOTALK/i.test(u)&&/Android/.test(u)){var a=document.querySelector('[data-on="android"] a');a.addEventListener("click",function(e){e.preventDefault();location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(a.href)})}
+})();
+</script>
+</body>
+</html>
